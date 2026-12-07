@@ -6,7 +6,7 @@ import random
 # Ustawienia strony Streamlit
 st.set_page_config(page_title="Świąteczna Kraina", page_icon="❄️", layout="centered")
 
-st.title("🎄 Świąteczny Generator Obrazków")
+st.title("᎐ Świąteczny Generator Obrazków")
 st.write("Spersonalizuj swój świąteczny obrazek z Mikołajem i reniferem!")
 
 # 1. Panel boczny z kontrolkami wejściowymi
@@ -15,6 +15,8 @@ st.sidebar.header("Ustawienia obrazka")
 imie = st.sidebar.text_input("Wpisz swoje imię:", value="Hubert")
 liczba_platkow = st.sidebar.slider("Liczba płatków śniegu:", min_value=0, max_value=100, value=25)
 kolor_tla = st.sidebar.color_picker("Wybierz kolor nieba:", value="#1A1A3A")
+kolor_mikolaja = st.sidebar.color_picker("Wybierz kolor stroju Mikołaja:", value="#FF0000")
+kolor_renifera = st.sidebar.color_picker("Wybierz kolor renifera:", value="#8B4513")
 
 # 2. Generowanie rysunku Matplotlib
 fig, ax = plt.subplots(figsize=(10, 8))
@@ -23,17 +25,17 @@ ax.set_ylim(-2, 12)
 ax.set_aspect('equal')
 ax.axis('off')  # Ukrycie osi
 
-# Tło nieba wybrane przez użytkownika
+# Tło nieba wybrane przez uűytkownika
 ax.set_facecolor(kolor_tla)
 fig.patch.set_facecolor(kolor_tla)
 
-# Śnieżne podłoże
+# Śnieżne podłože
 snieg = patches.Rectangle((-10, -2), 20, 3, color='#f0f8ff', zorder=1)
 ax.add_patch(snieg)
 
 # MIKOŁAJ
-# Czerwony strój (brzuch/ciało)
-tulow = patches.Ellipse((-3, 2.5), 3, 4, color='red', zorder=2)
+# Czerwony strój (brzuch/ciało) - użycje wybranego koloru
+tulow = patches.Ellipse((-3, 2.5), 3, 4, color=kolor_mikolaja, zorder=2)
 ax.add_patch(tulow)
 
 # Pas
@@ -58,8 +60,8 @@ ax.add_patch(oko_l)
 ax.add_patch(oko_p)
 ax.add_patch(nos)
 
-# Czapka
-czapka = patches.Polygon([(-4, 5.7), (-3, 7.5), (-2, 5.7)], color='red', zorder=3)
+# Czapka - użycje wybranego koloru
+czapka = patches.Polygon([(-4, 5.7), (-3, 7.5), (-2, 5.7)], color=kolor_mikolaja, zorder=3)
 pompon = patches.Circle((-3, 7.6), 0.25, color='white', zorder=4)
 futro = patches.Rectangle((-4.1, 5.6), 2.2, 0.3, color='white', zorder=4)
 ax.add_patch(czapka)
@@ -73,19 +75,19 @@ wiązanie = patches.Circle((-4.2, 3), 0.4, color='#704214', zorder=4)
 ax.add_patch(wiązanie)
 
 # RENIFER
-# Tułów
-tulow_r = patches.Ellipse((3, 2), 2, 1.2, color='#8b4513', zorder=2)
+# Tułów - użycje wybranego koloru
+tulow_r = patches.Ellipse((3, 2), 2, 1.2, color=kolor_renifera, zorder=2)
 ax.add_patch(tulow_r)
 
 # Nogi
-noga1 = patches.Rectangle((2.3, 0.5), 0.2, 1.2, color='#8b4513', zorder=2)
-noga2 = patches.Rectangle((3.5, 0.5), 0.2, 1.2, color='#8b4513', zorder=2)
+noga1 = patches.Rectangle((2.3, 0.5), 0.2, 1.2, color=kolor_renifera, zorder=2)
+noga2 = patches.Rectangle((3.5, 0.5), 0.2, 1.2, color=kolor_renifera, zorder=2)
 ax.add_patch(noga1)
 ax.add_patch(noga2)
 
 # Szyja i głowa
-szyja = patches.Rectangle((3.4, 2.1), 0.4, 1.4, angle=-30, color='#8b4513', zorder=2)
-glowa_r = patches.Ellipse((4.2, 3.4), 0.8, 1.2, angle=-15, color='#8b4513', zorder=3)
+szyja = patches.Rectangle((3.4, 2.1), 0.4, 1.4, angle=-30, color=kolor_renifera, zorder=2)
+glowa_r = patches.Ellipse((4.2, 3.4), 0.8, 1.2, angle=-15, color=kolor_renifera, zorder=3)
 ax.add_patch(szyja)
 ax.add_patch(glowa_r)
 
